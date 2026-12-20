@@ -22,6 +22,49 @@ When running Mihomo on a Linux / OpenWrt / Proxmox / macOS VM transparent gatewa
 
 ---
 
+## Architecture & Reference Setup
+
+```text
+[ LAN Client: Chrome / Edge Extension ]
+              │  HTTP POST /api/rule (port 9091, optional Bearer Token)
+              ▼
+[ Side Router: Mihomo Rule Pilot Backend ]
+              ├── 1. Update /etc/mihomo/custom-rules.yaml (prepended rules)
+              ├── 2. Merge base config & validate via `mihomo -t` (auto-rollback on error)
+              ├── 3. Hot-reload via Mihomo External Controller API (port 9090)
+              └── 4. Close stale connections for the domain & auto-refresh the active tab
+```
+
+### Compatible Platforms & Reference Side-Router Stack
+This project is hardware- and distro-agnostic—**any transparent gateway running Mihomo (Clash.Meta) works**, including:
+* Debian / Ubuntu Linux gateways (bare metal, Proxmox VE / ESXi VMs, macOS UTM VMs, etc.)
+* OpenWrt, Raspberry Pi, N100 mini PCs, or Docker hosts
+
+> **Author's Tested Reference Setup**
+> * **Host**: macOS (Mac mini)
+> * **Virtualization**: [UTM](https://mac.getutm.app/) (Bridged networking with a dedicated LAN IP)
+> * **Guest OS**: Debian Linux (ARM64)
+> * **Proxy Core**: [Mihomo (Clash.Meta)](https://github.com/MetaCubeX/mihomo) (transparent gateway)
+> * **Web Dashboard**: [Zashboard](https://github.com/Zephyruso/zashboard) (served via Mihomo `external-ui`)
+
+---
+
+## Prerequisites & Companion Tools
+
+### 1. Side Router
+* **[Mihomo (Clash.Meta)](https://github.com/MetaCubeX/mihomo)** running with `external-controller` enabled (e.g., `127.0.0.1:9090` or `0.0.0.0:9090`). If `secret` is configured in Mihomo, set the same value in `mihomo_secret` inside `config.yaml`.
+* **Runtime** (choose one):
+  * **Linux `systemd`**: `python3` (3.8+ recommended), `PyYAML` (auto-installed by `install.sh`), `git`, and `curl` (required if you use one-click subscription updates).
+  * **Docker**: `Docker` and `Docker Compose` (Python 3, PyYAML, and `curl` are bundled in the image).
+* **Firewall**: Allow LAN access to the backend API port (default `9091/tcp`) if a firewall is enabled.
+* **Web Dashboard (Optional)**: The extension includes a quick link to your Mihomo dashboard (defaults to `http://<router-ip>:9090/ui`), compatible with **Zashboard**, **MetaCubeXD**, **Yacd**, etc., and customizable in extension settings.
+
+### 2. Browser
+* **Standalone—no other proxy extensions required** (such as SwitchyOmega / ZeroOmega).
+* Compatible with **Chrome**, **Edge**, **Brave**, **Arc**, and other Chromium-based browsers (Manifest V3).
+
+---
+
 ## Quick Start
 
 ### 1. Deploy the Backend on Your Side Router

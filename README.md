@@ -22,6 +22,49 @@
 
 ---
 
+## 工作原理与旁路由架构
+
+```text
+[ 局域网设备：Chrome / Edge 插件 ]
+              │  HTTP POST /api/rule (端口 9091，可选 Bearer Token)
+              ▼
+[ 旁路由：Mihomo Rule Pilot 后端 ]
+              ├── 1. 写入 /etc/mihomo/custom-rules.yaml（置顶自定义规则）
+              ├── 2. 合并基础配置并用 `mihomo -t` 校验（失败自动回滚）
+              ├── 3. 调用 Mihomo External Controller API (端口 9090) 热重载
+              └── 4. 断开该域名现有连接，通知浏览器自动刷新当前标签页
+```
+
+### 适用平台与参考旁路由组成
+本项目不绑定特定硬件或发行版，**只要旁路由运行 Mihomo（Clash.Meta）内核即可使用**，适用于：
+* Debian / Ubuntu 等 Linux 旁路由（实体机、PVE / ESXi 虚拟机、macOS UTM 虚拟机等）
+* OpenWrt 软路由 / 树莓派 / N100 等局域网透明网关
+
+> **作者实测参考环境（Reference Setup）**
+> * **宿主机**：macOS（Mac mini）
+> * **虚拟化**：[UTM](https://mac.getutm.app/)（桥接网络模式，获取独立局域网 IP）
+> * **旁路由系统**：Debian Linux（ARM64）
+> * **代理内核**：[Mihomo (Clash.Meta)](https://github.com/MetaCubeX/mihomo)（透明代理网关 + 规则分流）
+> * **Web 管理面板**：[Zashboard](https://github.com/Zephyruso/zashboard)（托管在 Mihomo `external-ui`，用于查看连接与切换节点）
+
+---
+
+## 前置条件与依赖工具
+
+### 1. 旁路由侧
+* **[Mihomo (Clash.Meta)](https://github.com/MetaCubeX/mihomo)**：需已正常运行，并在 Mihomo 配置中开启 `external-controller`（例如 `127.0.0.1:9090` 或 `0.0.0.0:9090`）；若配置了 `secret`，请同步填入 `config.yaml` 的 `mihomo_secret`。
+* **运行环境**（二选一）：
+  * **Linux `systemd` 部署**：需 `python3`（建议 3.8+）、`PyYAML`（`install.sh` 会自动安装）、`git`；若启用“一键更新订阅”功能，还需安装 `curl`。
+  * **Docker 部署**：需 `Docker` 与 `Docker Compose`（镜像已内置 Python 3、PyYAML 与 `curl`）。
+* **防火墙端口**：若旁路由开启了防火墙（`ufw` / `firewalld` / `nftables`），请对局域网放行后端端口（默认 `9091/tcp`）。
+* **Web 管理面板（可选）**：插件底部提供“打开旁路由面板”快捷入口（默认跳转 `http://<旁路由IP>:9090/ui`），兼容 **Zashboard**、**MetaCubeXD**、**Yacd** 等面板，也可在插件设置中自定义面板地址。
+
+### 2. 浏览器侧
+* **独立运行，无需安装其他代理插件**（如 SwitchyOmega / ZeroOmega）。
+* 兼容 **Chrome**、**Edge**、**Brave**、**Arc** 等所有基于 Chromium 的浏览器（Manifest V3）。
+
+---
+
 ## 项目结构
 
 ```text
