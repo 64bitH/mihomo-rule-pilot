@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mihomo Rule Pilot</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="title-wrap">
+        <span class="dot" id="statusDot"></span>
+        <h1>Mihomo Rule Pilot</h1>
+      </div>
+      <div class="mode-switch" id="modeSwitch" title="切换旁路由模式">
+        <button class="mode-btn" data-mode="rule">规则</button>
+        <button class="mode-btn" data-mode="global">全局</button>
+      </div>
+    </header>
+
+    <section class="card" id="siteCard">
+      <div class="domain-row">
+        <div class="domain-label">当前目标域名</div>
+        <div class="scope-tabs" id="scopeTabs">
+          <button class="scope-btn active" data-scope="root">主域名</button>
+          <button class="scope-btn" data-scope="exact">当前子域名</button>
+        </div>
+      </div>
+
+      <input type="text" id="domainInput" class="domain-input" placeholder="example.com" spellcheck="false" />
+
+      <div class="badge-row">
+        <span class="badge neutral" id="ruleBadge">正在连接旁路由...</span>
+      </div>
+
+      <div class="actions" id="quickActions">
+        <!-- Dynamically populated from Mihomo Selector groups -->
+      </div>
+
+      <div class="more-groups hidden" id="moreGroupsRow">
+        <select id="groupSelect" class="group-select"></select>
+        <button class="btn-apply" id="applySelectBtn">应用策略组</button>
+      </div>
+
+      <div class="sub-actions">
+        <label class="checkbox-label">
+          <input type="checkbox" id="autoReload" checked />
+          <span>修改后自动刷新当前页</span>
+        </label>
+        <button class="link-danger hidden" id="deleteBtn">恢复默认</button>
+      </div>
+
+      <div class="toast hidden" id="toast"></div>
+    </section>
+
+    <section class="card list-card">
+      <div class="list-header">
+        <span>已添加的自定义域名规则</span>
+        <span class="count" id="ruleCount">0</span>
+      </div>
+      <div class="rule-list" id="ruleList">
+        <div class="empty">加载中...</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <a href="#" target="_blank" id="dashboardLink">打开控制台 ↗</a>
+      <div class="footer-right">
+        <button class="footer-btn hidden" id="updateSubBtn">更新订阅</button>
+        <button class="footer-btn" id="settingsToggle">设置</button>
+      </div>
+    </footer>
+
+    <div class="settings-box hidden" id="settingsBox">
+      <label class="settings-label">Rule Pilot API 地址</label>
+      <input type="text" id="apiUrlInput" class="domain-input small" placeholder="http://192.168.1.2:9091" />
+      <label class="settings-label" style="margin-top: 8px;">API Token（可选，未设则留空）</label>
+      <input type="password" id="apiTokenInput" class="domain-input small" placeholder="Bearer Token" />
+      <label class="settings-label" style="margin-top: 8px;">Web 控制台地址（可选）</label>
+      <input type="text" id="dashboardUrlInput" class="domain-input small" placeholder="http://192.168.1.2:9090/ui" />
+      <div class="settings-actions">
+        <button class="btn-save" id="saveSettingsBtn">保存设置</button>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# Mihomo Rule Pilot - Backend Configuration Example
+# Copy to /etc/mihomo-rule-pilot/config.yaml and customize for your environment.
+
+# HTTP server bind address and port (LAN side router)
+listen_host: "0.0.0.0"
+listen_port: 9091
+
+# Optional Bearer token for authenticating requests from the Chrome extension.
+# Leave empty ("") if you only run this inside a trusted home LAN.
+api_token: ""
+
+# Mihomo (Clash.Meta) External Controller API
+mihomo_api: "http://127.0.0.1:9090"
+mihomo_secret: ""
+
+# Mihomo binary and config paths
+mihomo_bin: "/usr/local/bin/mihomo"
+mihomo_dir: "/etc/mihomo"
+mihomo_config: "/etc/mihomo/config.yaml"
+
+# File storing user custom prepend rules (preserved across subscription updates)
+custom_rules_file: "/etc/mihomo/custom-rules.yaml"
+
+# Base/upstream config file (if different from mihomo_config, e.g., downloaded subscription)
+base_config_file: "/etc/mihomo/subscription.yaml"
+
+# Optional: remote Clash subscription URL for one-click "Update Subscription"
+subscription_url: ""
+subscription_proxy: "http://127.0.0.1:7890"
+
+# Optional: custom shell command to merge & reload Mihomo config instead of built-in merger
+reload_command: ""
+
+# Optional: path to packaged extension zip served at /download/extension.zip
+extension_zip: ""

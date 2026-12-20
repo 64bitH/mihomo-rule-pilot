@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Mihomo Rule Pilot",
+  "version": "1.0.0",
+  "description": "One-click domain routing switcher for Mihomo (Clash.Meta) transparent side routers. Hot-reloads rules, closes stale connections, and refreshes the active tab.",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Mihomo Rule Pilot",
+    "default_icon": {
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

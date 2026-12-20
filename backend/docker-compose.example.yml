@@ -1,0 +1,10 @@
+services:
+  mihomo-rule-pilot:
+    build: .
+    container_name: mihomo-rule-pilot
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./config.yaml:/etc/mihomo-rule-pilot/config.yaml:ro
+      - /etc/mihomo:/etc/mihomo
+      - /usr/local/bin/mihomo:/usr/local/bin/mihomo:ro

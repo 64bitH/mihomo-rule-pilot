@@ -1,0 +1,13 @@
+# Sensitive / local config files
+backend/config.yaml
+*.local.yaml
+*.secret
+*.key
+*.pem
+
+# OS & Python artifacts
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+*.zip
